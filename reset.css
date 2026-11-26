@@ -1,0 +1,27 @@
+/* CSS Reset - Bella's Bakery */
+
+/* Box-sizing reset from MDN - The box model
+   Week 3 reading material:
+   https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model
+*/
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Removes the browser's default body margin */
+body {
+  margin: 0;
+}
+
+/* Makes images fit inside their containers */
+img {
+  display: block;
+  max-inline-size: 100%;
+}

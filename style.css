@@ -3,22 +3,26 @@
 /* I imported fonts from Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
 
-/* Makes padding and borders part of the element's width */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* Skip link for keyboard accessibility.
+   Week 3 learning reference: AcceDe Web
+   https://www.accede-web.com/en/guidelines/html-css/keyboard-navigation/skip-links/
+*/
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  border: 2px solid var(--color-focus);
+  border-radius: var(--radius-small);
+  z-index: 10;
 }
 
-/* Removes the browser's default space around the page */
-body {
-  margin: 0;
-}
-
-/* Makes images fit inside their containers */
-img {
-  display: block;
-  max-width: 100%;
+/* Show the skip link when using the keyboard */
+.skip-link:focus {
+  inset-block-start: 1rem;
 }
 
 /* I added variables to keep my colors, fonts and spacing in one place */

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Share Recipe | Bella's Bakery</title>
+
+    <!-- Connects the CSS reset and stylesheet -->
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+      <p>Bella's Bakery</p>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="lemon-cake.html">Lemon Cake</a>
+        <a href="share-recipe.html" aria-current="page">Share Recipe</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="recipe-card">
+      <div class="recipe-content">
+        <h1>Share Your Recipe</h1>
+
+        <p class="subtitle">Share your favorite homemade recipe with us.</p>
+
+        <!-- Form structure adapted from the Week 4 classroom demo -->
+        <p>Fields marked with * are required.</p>
+
+        <!-- The form reloads the same page without saving the recipe -->
+        <form
+          action="share-recipe.html"
+          method="get"
+          class="recipe-form"
+          autocomplete="off"
+        >
+          <fieldset>
+            <legend>About the recipe</legend>
+
+            <div>
+              <label for="recipe-name">Recipe name *</label>
+              <input
+                type="text"
+                id="recipe-name"
+                placeholder="Homemade Lemon Cake"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="recipe-category">Category</label>
+
+              <select id="recipe-category">
+                <option value="">Choose a category</option>
+                <option value="cakes">Cakes</option>
+                <option value="cookies">Cookies</option>
+                <option value="breakfast">Breakfast</option>
+              </select>
+            </div>
+
+            <!-- Number fields for recipe time and servings -->
+            <div class="form-row">
+              <div>
+                <label for="recipe-time">Time in minutes</label>
+                <input type="number" id="recipe-time" min="1" max="1440" />
+              </div>
+
+              <div>
+                <label for="servings">Servings</label>
+                <input type="number" id="servings" min="1" max="100" />
+              </div>
+            </div>
+          </fieldset>
+          <!-- Radio buttons share the same name so only one difficulty can be selected -->
+          <fieldset>
+            <legend>Difficulty</legend>
+
+            <div class="radio-group">
+              <div>
+                <input type="radio" id="easy" name="difficulty" value="easy" />
+                <label for="easy">Easy</label>
+              </div>
+
+              <div>
+                <input
+                  type="radio"
+                  id="medium"
+                  name="difficulty"
+                  value="medium"
+                />
+                <label for="medium">Medium</label>
+              </div>
+
+              <div>
+                <input type="radio" id="hard" name="difficulty" value="hard" />
+                <label for="hard">Hard</label>
+              </div>
+            </div>
+          </fieldset>
+          <!-- Fields for ingredients and recipe instructions -->
+          <fieldset>
+            <legend>The recipe</legend>
+
+            <div>
+              <label for="ingredients">Ingredients *</label>
+              <textarea
+                id="ingredients"
+                rows="5"
+                placeholder="List your ingredients here"
+                required
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="instructions">Instructions *</label>
+              <textarea
+                id="instructions"
+                rows="6"
+                placeholder="Describe how to make your recipe"
+                required
+              ></textarea>
+            </div>
+          </fieldset>
+          <!-- Fields for personal information -->
+          <fieldset>
+            <legend>About you</legend>
+
+            <div>
+              <label for="your-name">Your name</label>
+              <input type="text" id="your-name" autocomplete="name" />
+            </div>
+
+            <div>
+              <label for="email">Email *</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="example@gmail.com"
+                autocomplete="email"
+                aria-describedby="email-error"
+                required
+              />
+              <p id="email-error" class="field-error">
+                Enter a valid email address.
+              </p>
+            </div>
+          </fieldset>
+          <!-- Submit button -->
+          <button type="submit" class="submit-button">Submit Recipe</button>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <p>Made with love</p>
+    </footer>
+  </body>
+</html>

@@ -459,3 +459,120 @@ footer {
   }
 }
 
+/* Share Recipe form */
+/* Adapted from Week 4 classroom demo: mandag-forms/Demo/style.css */
+
+.recipe-form {
+  display: grid;
+  gap: var(--space-medium);
+}
+
+.recipe-form fieldset {
+  display: grid;
+  gap: var(--space-small);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-medium);
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.recipe-form legend {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  padding-inline: var(--space-small);
+}
+
+/* Form labels and input fields */
+.recipe-form label {
+  font-weight: 500;
+}
+
+.recipe-form :is(input, select, textarea, button) {
+  font: inherit;
+}
+
+.recipe-form input:not([type="radio"]),
+.recipe-form select,
+.recipe-form textarea {
+  display: block;
+  inline-size: 100%;
+  padding: var(--space-small);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-small);
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+
+.recipe-form textarea {
+  resize: vertical;
+}
+
+/* Layout for time and servings */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-medium);
+}
+
+/* Difficulty radio buttons */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+}
+
+.radio-group > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+.recipe-form input[type="radio"] {
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Submit recipe button */
+.recipe-form .submit-button {
+  background-color: var(--color-accent);
+  color: var(--color-card);
+  border: none;
+  border-radius: var(--radius-small);
+  padding-block: var(--space-small);
+  padding-inline: var(--space-medium);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recipe-form .submit-button:hover {
+  background-color: var(--color-focus);
+}
+
+/* Form validation and keyboard accessibility */
+.recipe-form :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.recipe-form :is(input, textarea):user-invalid {
+  border-color: var(--color-error);
+}
+
+.recipe-form :is(input, textarea):required:user-valid {
+  border-color: var(--color-success);
+}
+
+/* Email validation message */
+.recipe-form .field-error {
+  display: none;
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-block: 0.25rem 0;
+}
+
+.recipe-form input:user-invalid + .field-error {
+  display: block;
+}

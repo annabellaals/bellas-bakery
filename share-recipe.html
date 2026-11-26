@@ -143,11 +143,18 @@
                 id="email"
                 placeholder="example@gmail.com"
                 autocomplete="email"
-                aria-describedby="email-error"
+                aria-describedby="email-help"
                 required
               />
+
+              <!-- Error message displayed using CSS :user-invalid -->
               <p id="email-error" class="field-error">
                 Enter a valid email address.
+              </p>
+
+              <!-- Help text for screen reader users -->
+              <p id="email-help" hidden>
+                Enter your email address in the format name@example.com.
               </p>
             </div>
           </fieldset>

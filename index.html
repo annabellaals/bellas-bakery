@@ -4,37 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home | Bella's Bakery</title>
+    <!-- Connects the CSS reset and stylesheet -->
+    <link rel="stylesheet" href="reset.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
     <header>
       <p>Bella's Bakery</p>
 
       <nav aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="lemon-cake.html">Lemon Cake</a>
-        <a href="#">Share Recipe</a>
+        <a href="share-recipe.html">Share Recipe</a>
       </nav>
     </header>
 
-    <main class="recipe-card">
-      <!-- Main image on the homepage -->
-      <img
-        src="images/lemon-cake-main.jpg"
-        alt="Homemade lemon cake with fresh lemon slices"
-        class="hero-image"
-      />
+    <main id="main-content" class="recipe-card">
+      <!-- Homepage hero section -->
+      <div class="hero">
+        <img
+          src="images/lemon-cake-main.jpg"
+          alt="Homemade lemon cake with fresh lemon slices"
+          class="hero-image"
+        />
+
+        <!-- I use CSS Grid to place the text over the hero image -->
+        <div class="hero-text">
+          <h1>Welcome to Bella's Bakery</h1>
+          <p class="subtitle">Discover delicious homemade recipes.</p>
+        </div>
+      </div>
 
       <div class="recipe-content">
-        <!-- Homepage introduction -->
-        <h1>Welcome to Bella's Bakery</h1>
-        <p class="subtitle">Discover delicious homemade recipes.</p>
-
         <!-- Recipe categories -->
         <section>
           <h2>Categories</h2>
-          <ul>
+          <!-- Category links are placeholders for this exercise -->
+          <ul class="categories">
             <li><a href="#">Cakes</a></li>
             <li><a href="#">Cookies</a></li>
             <li><a href="#">Breakfast</a></li>
@@ -45,7 +54,9 @@
         <section>
           <h2>Our Recipes</h2>
 
+          <!-- All recipe cards link to the same recipe page for this exercise -->
           <div class="recipe-gallery">
+            
             <!-- First recipe card -->
             <article>
               <a href="lemon-cake.html">

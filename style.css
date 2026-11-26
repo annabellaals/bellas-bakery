@@ -27,20 +27,53 @@
 
 /* I added variables to keep my colors, fonts and spacing in one place */
 :root {
-  --color-background: #f4dde3;
-  --color-card: #fff9f5;
-  --color-text: #49363b;
-  --color-heading: #934657;
-  --color-accent: #934657;
-  --color-checked: #665056;
-  --color-muted: #7e5c66;
-  --color-intro: #f9e9ec;
-  --color-border: #d9a0ae;
-  --color-footer-border: #ead4d9;
-  --color-focus: #713047;
+  /* Enables automatic light and dark mode */
+  color-scheme: light dark;
 
-  /* I use this color for the shadow around my recipe card */
-  --color-shadow: rgba(73, 54, 59, 0.12);
+  /* Modern color system using OKLCH */
+  --color-background: light-dark(oklch(92% 0.027 5), oklch(20% 0.027 5));
+
+  --color-card: light-dark(oklch(98.5% 0.009 55), oklch(27% 0.025 355));
+
+  --color-text: light-dark(oklch(35% 0.028 355), oklch(92% 0.018 355));
+  /* Main accent color for light and dark mode */
+  --color-accent: light-dark(oklch(50% 0.105 8), oklch(80% 0.105 8));
+  --color-heading: var(--color-accent);
+  /* Derived accent colors */
+  --color-accent-hover: light-dark(
+    oklch(from var(--color-accent) calc(l - 0.08) c h),
+    oklch(from var(--color-accent) calc(l + 0.08) c h)
+  );
+  --color-accent-edge: color-mix(
+    in oklch,
+    var(--color-accent) 40%,
+    var(--color-card)
+  );
+
+  --color-border: var(--color-accent-edge);
+  --color-focus: var(--color-accent-hover);
+
+  --color-checked: light-dark(oklch(46% 0.032 355), oklch(75% 0.032 355));
+
+  --color-muted: light-dark(oklch(52% 0.047 355), oklch(78% 0.047 355));
+
+  --color-intro: color-mix(
+    in oklch,
+    var(--color-background),
+    var(--color-card) 45%
+  );
+
+  --color-footer-border: color-mix(
+    in oklch,
+    var(--color-border),
+    var(--color-card) 50%
+  );
+
+  --color-error: light-dark(oklch(50% 0.19 27), oklch(75% 0.14 27));
+
+  --color-success: light-dark(oklch(49% 0.11 151), oklch(75% 0.11 151));
+
+  --color-shadow: oklch(from var(--color-text) l c h / 12%);
 
   --font-body: "DM Sans", sans-serif;
   --font-heading: "Playfair Display", serif;
